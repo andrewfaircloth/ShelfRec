@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.git/
+.env
+*.log
+bookshelf_scanner/images/
+bookshelf_scanner/logs/
+bookshelf_scanner/data/results/cd

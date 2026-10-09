@@ -1,8 +1,0 @@
-# Log files
-*.log
-.DS_Store
-
-#All pycache files
-**/__pycache__/
-
-model_cache/
