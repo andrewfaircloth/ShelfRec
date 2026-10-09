@@ -43,3 +43,7 @@ yarn-error.log*
 next-env.d.ts
 
 Documentation.md
+
+# Image processing
+# /shelfie-api/bookshelf_scanner/images/processed
+# /shelfie-api/bookshelf_scanner/images/books
