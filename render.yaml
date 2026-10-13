@@ -1,0 +1,33 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# In Render: New + -> Blueprint -> pick this repo. Render builds
+# shelfie-api/Dockerfile and asks for the env vars marked sync: false.
+services:
+  - type: web
+    name: shelfie-api
+    runtime: docker
+    # Both paths are from the repo root.
+    dockerfilePath: ./shelfie-api/Dockerfile
+    dockerContext: ./shelfie-api
+    # The loaded models (YOLO + EasyOCR + PyTorch + book index) use ~1.1 GB
+    # of RAM, so the 512 MB Free/Starter instances run out of memory.
+    # Standard (2 GB) is the smallest plan that works.
+    plan: standard
+    region: virginia
+    # Deploys the repo's default branch. Add `branch: <name>` to deploy another.
+    healthCheckPath: /health
+    autoDeploy: true
+    # Only redeploy when the API itself changes, not the website.
+    buildFilter:
+      paths:
+        - shelfie-api/**
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false # e.g. https://your-site.vercel.app,http://localhost:3000
+      - key: API_KEY
+        generateValue: true # copy it from the Render dashboard into the website's env
+      - key: MAX_IMAGE_SIDE
+        value: "2400"
+      # CPU threads for PyTorch/OCR. Match the plan's CPU count
+      # (Standard = 1, Pro = 2); more threads than CPUs slows scans down.
+      - key: OMP_NUM_THREADS
+        value: "1"
