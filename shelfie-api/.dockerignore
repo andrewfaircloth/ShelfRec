@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.git/
+.env
+*.log
+README.md
+
+# Local-only parts of the scanner that the API doesn't need
+bookshelf_scanner/images/
+bookshelf_scanner/logs/
+bookshelf_scanner/data/results/
+bookshelf_scanner/data/utils/
+
+# Unrelated project that ended up in this folder
+esep-grade-calculator/

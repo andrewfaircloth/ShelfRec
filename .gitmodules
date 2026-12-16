@@ -1,0 +1,3 @@
+[submodule "shelfie-api/shelfie"]
+	path = shelfie-api/shelfie
+	url = https://github.com/Jybbs/shelfie
